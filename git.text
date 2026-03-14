@@ -1,0 +1,75 @@
+
+git init ===> git ko initialize karna 
+
+=====real world project ==> 
+first clone the repo from githum to local 
+git clone https://github.com/bchander29feb/dbglobal.git
+git add . ===> add karna 
+git commit -m "first commit"
+git status == > check status
+git brach == > check branches 
+git checkout -b feature/react-toastify ==> -b first time
+git push -u origin feature/react-toastify  ==> -u first time
+git pull rogin feature/react-toastify
+Real-world me first time pull karne par aap usually remote default branch se pull karte ho, jo ज्यादातर projects में होती है:
+========================================>
+
+Agar repo में और branches भी exist करती हैं, तो उन्हें देखने के लिए:
+git branch -a
+git brach -D feature/react-toastify ==> delte the branch form the github
+=====>
+Pull karne ka rule
+Feature branch pe kaam karte waqt pull karna hai: main (ya master) branch se, taki aapka feature branch latest code ke saath updated ho jaaye aur conflicts na aaye.
+Scenario: First time new branch create की है (feature/react-toastify)
+क्यों पहले main branch से pull करना जरूरी है?
+Team ke latest code main/master branch में रहता है
+अगर आप directly new feature branch create कर के push कर देंगे, तो हो सकता है कि remote main branch me already updated code हो और future में conflict आ जाए
+इसलिए new branch बनाने से पहले main branch update करें
+
+Step 1: Switch to main branch & pull latest
+git checkout main
+git pull origin main
+Ye command main branch ke latest remote changes local main branch me ले आएगी
+
+Step 2: Create new feature branch from main
+git checkout -b feature/react-toastify
+अब आपकी new branch main ke latest code ke base पर बनी है
+Ab safe है कि latest code ke saath kaam कर सकते हैं
+
+Work on feature branch
+Code changes करें
+File add/modify करें
+git add .
+git commit -m "Added React-Toastify notifications"
+
+Step 4: Push feature branch to remote
+git push -u origin feature/react-toastify
+First time push → -u use करें
+Ab remote branch feature/react-toastify create हो गई और future push/pull आसान हो गया
+
+
+✅ Summary (Hindi)
+
+Switch to main → pull latest (git checkout main; git pull origin main)
+New feature branch create from main (git checkout -b feature/react-toastify)
+Feature branch me code changes + commit
+Push feature branch (git push -u origin feature/react-toastify)
+Tip: First-time branch हमेशा main/master ke latest code se create करें, ताकि conflicts future me avoid हों
+=====================>
+1️ Who creates the Pull Request (PR)?
+Developer (aap) जो new feature / bug fix branch पर kaam कर रहा है, वही PR create करता है।
+Example: आप feature/react-toastify branch पर काम कर रहे → complete changes commit + push → GitHub पर “Compare & Pull Request” button दिखेगा → वही use करके PR create करेंगे।
+2️Who reviews the PR?
+Team members / senior developers / tech lead / manager
+
+Responsibilities of reviewer:
+Code correctness
+Code quality, naming, formatting
+Best practices follow ho rahe hain ya nahi
+Test coverage / functionality check
+PR ke comments aate hain → developer update kar ke push karta hai → PR automatically update ho jata hai
+Who merges the PR?
+Tech lead / senior developer / project maintainer
+After successful review + tests → branch ko main branch / development branch me merge karte hain
+Merge ke baad PR close ho jata hai
+In some teams, developer bhi merge kar sakta hai agar approvals set ho aur small changes ho

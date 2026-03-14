@@ -1,18 +1,22 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import UserForm from "./components/UserForm";
+import { ToastContainer } from 'react-toastify';
+// import 'react-toastify/dist/ReactToastify.css';  // optional, custom CSS bhi use
 import './App.css'
-import Home from './components/Home'
+
 
 function App() {
-  const [count, setCount] = useState(0)
-
+ 
   return (
-    <>
-    <h1> Helooo Bhuvan Chander Joshi::: </h1>
-    <Home />
-    </>
-  )
+    <div>
+      <UserForm />
+      <ToastContainer 
+        position="top-center" 
+        autoClose={3000} 
+        closeOnClick 
+        draggable 
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;
